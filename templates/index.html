@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Intrusion Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Network Intrusion Detection System</h1>
+        <p style="text-align:center;">Choose a mode:</p>
+
+        <!-- Live Monitoring -->
+        <form method="GET" action="/monitor">
+            <button type="submit">🟢 Start Live Monitoring</button>
+        </form>
+        <br>
+
+        <!-- Manual Form -->
+        <form method="GET" action="/manual">
+            <button type="submit">✍️ Manual Feature Input</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result {% if 'Normal' in prediction_text %}normal{% else %}intrusion{% endif %}">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
